@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.1.102
+
+- Track upstream `DEV` commit `87edbeb` from `openhop/openhop-repeater:dev`
+- Previous tracked commit: `8f99be8`
+- Upstream diff: https://github.com/openhop-dev/openhop_repeater/compare/8f99be8f68399628d3e855ab0222fd943f501042...87edbeb5975935b93f8e901fbcaab637e08267a0
+- Included upstream commits:
+  - `76446d6` feat(radio): broker RX and opt-in duplex modem leases
+  - `bd7bdc0` feat(radio): broker USB modem leases alongside TCP
+  - `bb25fa1` feat(radio): select a fabric endpoint for a protocol-2 lease
+  - `06b1812` fix(radio): report busy GFSK entry only after confirmed handback
+  - `e09d5d8` fix(stats): report live modem connectivity during radio leases
+  - `87edbeb` Merge pull request #668 from yellowcooln/feat/modem-gfsk-duplex
+
 ## 2.1.101
 
 - Track upstream `DEV` commit `8f99be8` from `openhop/openhop-repeater:dev`
