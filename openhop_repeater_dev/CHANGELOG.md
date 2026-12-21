@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.103
+
+- Track upstream `DEV` commit `c618d1f` from `openhop/openhop-repeater:dev`
+- Previous tracked commit: `87edbeb`
+- Upstream diff: https://github.com/openhop-dev/openhop_repeater/compare/87edbeb5975935b93f8e901fbcaab637e08267a0...c618d1f8edeb591ae0b03f66be6bdc240d42d43a
+- Included upstream commits:
+  - `6ad4af9` docs(upgrade): explain stale Core on Repeater dev206 and trigger a new dev build
+  - `c618d1f` Merge pull request #669 from yellowcooln/docs/repeater-core-dev8-upgrade
+
 ## 2.1.102
 
 - Track upstream `DEV` commit `87edbeb` from `openhop/openhop-repeater:dev`
