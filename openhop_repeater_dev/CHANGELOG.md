@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.1.104
+
+- Track upstream `DEV` commit `f1a7569` from `openhop/openhop-repeater:dev`
+- Previous tracked commit: `c618d1f`
+- Upstream diff: https://github.com/openhop-dev/openhop_repeater/compare/c618d1f8edeb591ae0b03f66be6bdc240d42d43a...f1a7569d06f07cc48787d507149269ff99e1068e
+- Included upstream commits:
+  - `dea1a9f` Keep retention cleanup off the radio event loop
+  - `6f93102` Queue periodic RF metrics on the existing storage writer
+  - `6af1b13` Test repeater forwarding and accounting after CAD failures
+  - `5ee4165` Index packet type and timestamp for recent filtered history
+  - `f887766` Reuse the storage SQLite handler for HTTP API authentication
+  - `795e847` Encode HTTP JSON responses in a single pass
+  - `09f0193` Set native repeater allocator default during install and upgrade
+  - `5623b53` Merge tested storage and memory fixes with latest dev
+
 ## 2.1.103
 
 - Track upstream `DEV` commit `c618d1f` from `openhop/openhop-repeater:dev`
