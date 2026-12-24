@@ -8,11 +8,6 @@ ARG BUILD_ARCH
 
 USER root
 
-# Apply available Debian security fixes to the pinned upstream base.
-RUN apt-get update \
-    && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY --chmod=755 run.sh /run.sh
 COPY rootfs /
 
