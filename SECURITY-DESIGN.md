@@ -19,3 +19,5 @@ Test schema validation, selected device mapping, missing-device behavior, startu
 ## Status
 
 Source inspection only; no runtime security claims. Exact schema compatibility, upstream radio configuration, dependency scan and implementation tests outstanding.
+
+CI is configured for native AMD64 and ARM64 builds on the experimental branch. Hardware validation remains required.
