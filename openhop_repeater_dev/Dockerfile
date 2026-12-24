@@ -1,7 +1,7 @@
 ARG BUILD_VERSION=0.1.0
 ARG BUILD_ARCH=amd64
 
-FROM openhop/openhop-repeater:dev
+FROM openhop/openhop-repeater:dev@sha256:7e3ec8f4a666d6ca518c7abd9294dcb875e7f7d46027d9b3e42b9c602d543962
 
 ARG BUILD_VERSION
 ARG BUILD_ARCH

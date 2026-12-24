@@ -101,7 +101,7 @@ def validate_addon(name: str, expected: dict[str, str]) -> None:
 
     dockerfile = (addon / "Dockerfile").read_text(encoding="utf-8")
     required_docker_fragments = (
-        f"FROM {expected['image']}",
+        f"FROM {expected['image']}@sha256:",
         "COPY rootfs /",
         "cp /opt/openhop_repeater/config.yaml.example",
         "STOPSIGNAL SIGTERM",
