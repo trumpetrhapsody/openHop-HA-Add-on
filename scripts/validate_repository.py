@@ -69,10 +69,17 @@ def validate_addon(name: str, expected: dict[str, str]) -> None:
         fail(f"{name} slug does not match its directory")
     if config.get("backup") != "cold":
         fail(f"{name} must use cold backups")
-    if config.get("host_network") is not True:
-        fail(f"{name} must retain host networking")
-    if config.get("full_access") is not True or config.get("apparmor") is not False:
-        fail(f"{name} must retain its hardware access model")
+    if config.get("host_network") is not False:
+        fail(f"{name} must use isolated networking")
+    if config.get("apparmor") is not True:
+        fail(f"{name} must enable AppArmor")
+    for permission in ("full_access", "uart", "usb", "gpio"):
+        if config.get(permission) is not False:
+            fail(f"{name} must disable {permission}")
+    if config.get("schema", {}).get("serial_device") != "device(subsystem=tty)?":
+        fail(f"{name} must expose a restricted serial selector")
+    if config.get("ports") != {"8000/tcp": None, "5000/tcp": None}:
+        fail(f"{name} must default to no published ports")
     if config.get("init") is not True:
         fail(f"{name} must retain Home Assistant init")
     expected_mounts = [

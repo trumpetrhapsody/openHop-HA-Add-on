@@ -8,12 +8,14 @@ arch:
   - amd64
 startup: application
 boot: auto
-host_network: true
+host_network: false
 webui: "http://[HOST]:[PORT:8000]/"
 ports:
-  8000/tcp: 8000
+  8000/tcp: null
+  5000/tcp: null
 ports_description:
-  8000/tcp: "openHop Repeater web UI"
+  8000/tcp: "openHop Repeater web UI (optional)"
+  5000/tcp: "Companion TCP (unauthenticated; trusted networks only)"
 map:
   - type: addon_config
     path: /config
@@ -21,11 +23,16 @@ map:
   - type: data
     path: /var/lib/openhop_repeater
     read_only: false
-apparmor: false
-full_access: true
+apparmor: true
+full_access: false
+uart: false
+usb: false
+gpio: false
 init: true
 backup: cold
 options:
+  serial_device: null
   config_location_note: "addon_config/*_openhop_repeater_main/config.yaml"
 schema:
+  serial_device: device(subsystem=tty)?
   config_location_note: str
