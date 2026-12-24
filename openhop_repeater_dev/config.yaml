@@ -32,7 +32,9 @@ init: true
 backup: cold
 options:
   serial_device: null
+  rf_config_confirmed: false
   config_location_note: "addon_config/*_openhop_repeater_dev/config.yaml"
 schema:
   serial_device: device(subsystem=tty)?
+  rf_config_confirmed: bool
   config_location_note: str

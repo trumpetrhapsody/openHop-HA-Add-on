@@ -47,7 +47,12 @@ export PYTHONPATH
 
 mkdir -p "${CONFIG_DIR}" "${DATA_DIR}"
 "${PYTHON}" "${CONFIG_HELPER}" bootstrap "${TEMPLATE_CONFIG_FILE}" "${CONFIG_FILE}"
-"${PYTHON}" "$(dirname "${CONFIG_HELPER}")/restricted_usb.py" "${OPENHOP_ADDON_OPTIONS_FILE:-/data/options.json}" "${CONFIG_FILE}"
+"${PYTHON}" "$(dirname "${CONFIG_HELPER}")/restricted_usb.py" "${OPENHOP_ADDON_OPTIONS_FILE:-${DATA_DIR}/options.json}" "${CONFIG_FILE}"
+
+# Require explicit confirmation on real Supervisor starts, after creating the template.
+if [ -z "${OPENHOP_ADDON_OPTIONS_FILE:-}" ]; then
+    "${PYTHON}" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("rf_config_confirmed") is True else "Review config.yaml and confirm RF settings before starting")' "${DATA_DIR}/options.json"
+fi
 
 if [ "$(readlink "${RUNTIME_CONFIG_DIR}" 2>/dev/null || true)" != "${CONFIG_DIR}" ]; then
     rm -rf "${RUNTIME_CONFIG_DIR}"
@@ -109,7 +114,7 @@ while :; do
         exit 0
     fi
     started_at="$(date +%s)"
-    SERIAL_DEVICE="$("${PYTHON}" -c 'import json,sys; print(json.load(open(sys.argv[1]))["serial_device"])' "${OPENHOP_ADDON_OPTIONS_FILE:-/data/options.json}")"
+    SERIAL_DEVICE="$("${PYTHON}" -c 'import json,sys; print(json.load(open(sys.argv[1]))["serial_device"])' "${OPENHOP_ADDON_OPTIONS_FILE:-${DATA_DIR}/options.json}")"
     "${PYTHON}" "$(dirname "${CONFIG_HELPER}")/unprivileged.py" "${CONFIG_DIR}" "${DATA_DIR}" "${SERIAL_DEVICE}" "${PYTHON}" -m "${RUNTIME_MODULE}" --config "${RUNTIME_CONFIG_DIR}/config.yaml" &
     CHILD_PID=$!
     if [ "${STOP_REQUESTED}" = "true" ]; then
