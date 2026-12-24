@@ -107,3 +107,19 @@ jobs:
             --build-arg BUILD_VERSION="${BUILD_VERSION}" \
             --tag "openhop-ha-${ADDON_DIR}:test" \
             "./${ADDON_DIR}"
+
+      - name: Verify non-root runtime in built container
+        env:
+          ADDON_DIR: ${{ matrix.addon }}
+        run: |
+          docker run --rm --entrypoint /bin/sh "openhop-ha-${ADDON_DIR}:test" -ec '
+            mkdir -p /tmp/test-config /tmp/test-data
+            python3 /usr/local/lib/openhop-addon/unprivileged.py /tmp/test-config /tmp/test-data /dev/null python3 -c "import os; assert os.getuid() == 15888; assert os.getgid() == 15888; assert 0 not in os.getgroups(); open(\"/tmp/test-config/check\", \"w\").close(); open(\"/tmp/test-data/check\", \"w\").close()"
+          '
+      - name: Scan image for vulnerabilities (report only)
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: openhop-ha-${{ matrix.addon }}:test
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '0'
