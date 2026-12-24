@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - feature/restricted-usb-deployment
   workflow_dispatch:
 
 permissions:
@@ -70,11 +71,12 @@ jobs:
 
   build:
     needs: validate
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
         addon:
           - openhop_repeater_dev
           - openhop_repeater_main
@@ -83,9 +85,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Build amd64 add-on image
+      - name: Build native add-on image
         env:
           ADDON_DIR: ${{ matrix.addon }}
+          BUILD_ARCH: ${{ matrix.runner == 'ubuntu-24.04-arm' && 'aarch64' || 'amd64' }}
         run: |
           BUILD_VERSION="$(python3 - <<'PY'
           import os
@@ -100,7 +103,7 @@ jobs:
           PY
           )"
           docker build \
-            --build-arg BUILD_ARCH=amd64 \
+            --build-arg BUILD_ARCH="${BUILD_ARCH}" \
             --build-arg BUILD_VERSION="${BUILD_VERSION}" \
             --tag "openhop-ha-${ADDON_DIR}:test" \
             "./${ADDON_DIR}"

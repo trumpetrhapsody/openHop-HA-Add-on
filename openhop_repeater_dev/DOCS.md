@@ -1,3 +1,7 @@
+# Experimental restricted USB deployment
+
+This branch supports one openHop USB modem only. Keep Protection mode enabled. Select the serial device in add-on options before starting. Configure regional RF parameters before connecting the modem or transmitting. Web port 8000 and unauthenticated companion port 5000 are disabled by default; publish only when needed on a trusted network. Do not expose either to the internet. Direct SPI/GPIO and multi-radio operation are not supported in this prototype. Hardware isolation and reconnect behavior require validation on HAOS.
+
 # Home Assistant Add-on: openHop Repeater Dev
 
 ## About
@@ -26,8 +30,7 @@ from Home Assistant's main `/config` folder.
 
 1. Add this repository to Home Assistant.
 2. Install the `openHop Repeater Dev` add-on.
-3. If you are using local Pi GPIO or SPI hardware, disable `Protection mode`
-   in the add-on settings before starting the add-on.
+3. Keep Protection mode enabled and select your USB serial device.
 4. Start the add-on once so it creates a complete configuration with unique
    credentials, then stop it before editing hardware settings.
 5. Open your Home Assistant file editor, such as Studio Code Server, and edit

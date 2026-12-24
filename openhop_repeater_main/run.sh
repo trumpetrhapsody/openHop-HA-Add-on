@@ -47,7 +47,7 @@ export PYTHONPATH
 
 mkdir -p "${CONFIG_DIR}" "${DATA_DIR}"
 "${PYTHON}" "${CONFIG_HELPER}" bootstrap "${TEMPLATE_CONFIG_FILE}" "${CONFIG_FILE}"
-"${PYTHON}" "$(dirname "${CONFIG_HELPER}")/restricted_usb.py" /data/options.json "${CONFIG_FILE}"
+"${PYTHON}" "$(dirname "${CONFIG_HELPER}")/restricted_usb.py" "${OPENHOP_ADDON_OPTIONS_FILE:-/data/options.json}" "${CONFIG_FILE}"
 
 if [ "$(readlink "${RUNTIME_CONFIG_DIR}" 2>/dev/null || true)" != "${CONFIG_DIR}" ]; then
     rm -rf "${RUNTIME_CONFIG_DIR}"

@@ -51,10 +51,13 @@ def base_env(root: Path, addon: str, package_root: Path) -> dict[str, str]:
         "radio_type: null\n",
         encoding="utf-8",
     )
+    options = root / "options.json"
+    options.write_text('{"serial_device": "/dev/null"}', encoding="utf-8")
     env = os.environ.copy()
     env.update(
         {
             "PYTHONPATH": str(package_root),
+            "OPENHOP_ADDON_OPTIONS_FILE": str(options),
             "OPENHOP_ADDON_CONFIG_DIR": str(root / "config"),
             "OPENHOP_ADDON_DATA_DIR": str(root / "data"),
             "OPENHOP_ADDON_RUNTIME_CONFIG_DIR": str(root / "etc/openhop_repeater"),
@@ -81,7 +84,7 @@ class RuntimeLifecycleTests(unittest.TestCase):
             text.index('"${PYTHON}" "${CONFIG_HELPER}" bootstrap'),
         )
 
-    def test_both_wrappers_start_with_multi_radio_only_config(self) -> None:
+    def test_both_wrappers_reject_multi_radio_only_config(self) -> None:
         for addon in ADDONS:
             with self.subTest(addon=addon), tempfile.TemporaryDirectory() as temp_dir:
                 root = Path(temp_dir)
@@ -108,7 +111,8 @@ class RuntimeLifecycleTests(unittest.TestCase):
                     ["sh", str(ROOT / addon / "run.sh")], env=env,
                     capture_output=True, text=True, timeout=15, check=False,
                 )
-                self.assertTrue((root / "runtime.started").exists(), result.stderr)
+                self.assertFalse((root / "runtime.started").exists(), result.stderr)
+                self.assertIn("one USB modem only", result.stderr)
                 self.assertIn("configuration bootstrap: unchanged", result.stdout)
                 self.assertNotIn("radio_type is required", result.stderr)
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
