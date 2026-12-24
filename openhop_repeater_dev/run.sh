@@ -109,7 +109,8 @@ while :; do
         exit 0
     fi
     started_at="$(date +%s)"
-    "${PYTHON}" -m "${RUNTIME_MODULE}" --config "${RUNTIME_CONFIG_DIR}/config.yaml" &
+    SERIAL_DEVICE="$("${PYTHON}" -c 'import json,sys; print(json.load(open(sys.argv[1]))["serial_device"])' "${OPENHOP_ADDON_OPTIONS_FILE:-/data/options.json}")"
+    "${PYTHON}" "$(dirname "${CONFIG_HELPER}")/unprivileged.py" "${CONFIG_DIR}" "${DATA_DIR}" "${SERIAL_DEVICE}" "${PYTHON}" -m "${RUNTIME_MODULE}" --config "${RUNTIME_CONFIG_DIR}/config.yaml" &
     CHILD_PID=$!
     if [ "${STOP_REQUESTED}" = "true" ]; then
         kill -TERM "${CHILD_PID}" 2>/dev/null || true
